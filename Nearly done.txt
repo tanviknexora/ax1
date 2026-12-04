@@ -1,0 +1,44 @@
+Nearly done
+
+Series	Done so far	Left
+Django REST Framework (10 days)	Days 1–9	Day 10 capstone
+Screenshot-to-Excel OCR app study notes (6 parts)	Parts 1–2	Parts 3–6
+Linear Algebra (35 days)	Up to Day 27	Days 28–35
+PostgreSQL + PL/pgSQL (20 days)	Days 1–13	Days 14–20
+
+Mid-way
+
+Series	Done so far
+PL-300 Power BI (30 days)	Through Day 14
+Metabase (30 days)	Days 1–12
+PostgreSQL DBA / CPSDBA prep	Days 1–13
+Psycopg2 Mastery	Days 1–21
+Jinja / dbt templating	Days 1–7
+Python Mastery (50 days)	Days 1–8
+
+Just started
+
+Series	Done so far
+Data Modeling (30 days)	Days 1–5
+SAS certification	Roadmap + Days 1–4
+APIs + Python Automation	Roadmap through Day 4
+dbt mastery	Days 1–3 (restarted)
+DAX (30 days)	Days 1–3
+Python Problem-Solving Patterns (12 days)	Days 1–3
+Pandas Mastery (38 days)	Days 1–3
+Databricks (150 days, one day at a time)	Days 1–3
+PySpark (60 days)	Day 1
+Git/GitHub (35 days)	Day 1
+Data Science with Python apps	Day 1
+LLM from scratch	Day 1
+Pandas 115-function list	assign()
+
+These series were started but I have no record of any days being delivered:
+
+ETL/ELT pipelines (42 days)
+Power BI M + DAX (40 days)
+PostgreSQL Functions & Procedures (40 days)
+PostgreSQL query syntax (40 days)
+SQL (50 days)
+PostgreSQL troubleshooting tutoring (modules a–i)
+The LLM topic roadmaps
