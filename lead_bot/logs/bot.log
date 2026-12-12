@@ -1,0 +1,86 @@
+2026-12-12 12:41:43,898 INFO Building report for 2026-12-12 up to 18:00 IST from metabase
+2026-12-12 12:41:44,544 ERROR Hourly update failed
+Traceback (most recent call last):
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 642, in main
+    run_once(settings, at, args.dry_run)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 574, in run_once
+    hourly, converted_today = hourly_from_metabase(settings, day, cutoff)
+                              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 256, in hourly_from_metabase
+    mb = Metabase(settings)
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 211, in __init__
+    raise RuntimeError(f"Metabase login failed (HTTP {resp.status_code}). Check METABASE_USERNAME "
+                       "and METABASE_PASSWORD; if you sign in with Google, use METABASE_API_KEY.")
+RuntimeError: Metabase login failed (HTTP 401). Check METABASE_USERNAME and METABASE_PASSWORD; if you sign in with Google, use METABASE_API_KEY.
+2026-12-12 12:50:44,511 INFO Building report for 2026-12-12 up to 18:00 IST from metabase
+2026-12-12 12:50:45,299 ERROR Hourly update failed
+Traceback (most recent call last):
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 642, in main
+    run_once(settings, at, args.dry_run)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 574, in run_once
+    hourly, converted_today = hourly_from_metabase(settings, day, cutoff)
+                              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 256, in hourly_from_metabase
+    mb = Metabase(settings)
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 211, in __init__
+    raise RuntimeError(f"Metabase login failed (HTTP {resp.status_code}). Check METABASE_USERNAME "
+                       "and METABASE_PASSWORD; if you sign in with Google, use METABASE_API_KEY.")
+RuntimeError: Metabase login failed (HTTP 405). Check METABASE_USERNAME and METABASE_PASSWORD; if you sign in with Google, use METABASE_API_KEY.
+2026-12-12 12:56:04,390 INFO Building report for 2026-12-12 up to 18:00 IST from metabase
+2026-12-12 12:56:05,187 ERROR Hourly update failed
+Traceback (most recent call last):
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 645, in main
+    run_once(settings, at, args.dry_run)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 577, in run_once
+    hourly, converted_today = hourly_from_metabase(settings, day, cutoff)
+                              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 259, in hourly_from_metabase
+    mb = Metabase(settings)
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 214, in __init__
+    raise RuntimeError(f"Metabase login failed (HTTP {resp.status_code}). Check METABASE_USERNAME "
+                       "and METABASE_PASSWORD; if you sign in with Google, use METABASE_API_KEY.")
+RuntimeError: Metabase login failed (HTTP 401). Check METABASE_USERNAME and METABASE_PASSWORD; if you sign in with Google, use METABASE_API_KEY.
+2026-12-12 13:35:15,198 INFO Building report for 2026-12-12 up to 19:00 IST from metabase
+2026-12-12 13:35:15,586 ERROR Hourly update failed
+Traceback (most recent call last):
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 645, in main
+    run_once(settings, at, args.dry_run)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 577, in run_once
+    hourly, converted_today = hourly_from_metabase(settings, day, cutoff)
+                              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 259, in hourly_from_metabase
+    mb = Metabase(settings)
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 214, in __init__
+    raise RuntimeError(f"Metabase login failed (HTTP {resp.status_code}). Check METABASE_USERNAME "
+                       "and METABASE_PASSWORD; if you sign in with Google, use METABASE_API_KEY.")
+RuntimeError: Metabase login failed (HTTP 401). Check METABASE_USERNAME and METABASE_PASSWORD; if you sign in with Google, use METABASE_API_KEY.
+2026-12-12 13:57:19,013 INFO Building report for 2026-12-12 up to 19:00 IST from metabase
+2026-12-12 13:57:19,602 ERROR Hourly update failed
+Traceback (most recent call last):
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 757, in main
+    run_once(settings, at, args.dry_run)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 689, in run_once
+    hourly, converted_today = hourly_from_metabase(settings, day, cutoff)
+                              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 504, in hourly_from_metabase
+    mb = Metabase(settings)
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 214, in __init__
+    raise RuntimeError(f"Metabase login failed (HTTP {resp.status_code}): {resp.text[:300]} | "
+                       f"user={settings.metabase_username!r}, password length={len(settings.metabase_password)}. "
+                       "Check METABASE_USERNAME and METABASE_PASSWORD; if you sign in with Google, use METABASE_API_KEY.")
+RuntimeError: Metabase login failed (HTTP 401): {"errors":{"password":"did not match stored password"}} | user='tanvik@gmail.com', password length=20. Check METABASE_USERNAME and METABASE_PASSWORD; if you sign in with Google, use METABASE_API_KEY.
+2026-12-12 13:59:53,101 INFO Building report for 2026-12-12 up to 19:00 IST from metabase
+2026-12-12 13:59:58,387 INFO First trades 25, leads 426, converted today 10 -> hourly_2026-12-12_1900.png
+2026-12-12 13:59:58,388 INFO Dry run: not posting. Picture saved at /mnt/c/Users/Administrator/Videos/Office/lead_bot/reports/hourly_2026-12-12_1900.png
+2026-12-12 14:03:30,444 INFO Command /sources from None: 2026-12-11 to 2026-12-11
+2026-12-12 14:04:01,886 INFO Answering commands from chats: -5246063404
+2026-12-12 14:04:01,887 INFO Running every hour, posting from 09:02 to 19:02 IST
+2026-12-12 14:04:47,902 INFO Command /sources from -5246063404: 2026-12-12 to 2026-12-12
+2026-12-12 14:10:03,212 WARNING Could not read Telegram messages: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2026-12-12 14:16:00,357 INFO Answering commands from chats: -5246063404
+2026-12-12 14:16:00,359 INFO Running every hour, posting from 09:02 to 19:02 IST

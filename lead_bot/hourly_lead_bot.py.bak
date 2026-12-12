@@ -1,0 +1,653 @@
+"""
+Hourly lead update bot: "Centric (CRM Data)" table -> Telegram.
+
+Builds the hourly table (first trades, sales / pull back / unknown referrals, total leads),
+draws it as a PNG in the same layout as the Excel snapshot, and posts it to a Telegram chat.
+
+Where the numbers come from (DATA_SOURCE in .env):
+  metabase  (default) Logs in to Metabase as you and runs the saved question
+            "hourly lead conversion" (Sahil / telegram reports), plus one COUNT on the
+            Leads_Analysis model for "Total converted lead (today)". No database password needed.
+  database  Reads the centric-crm PostgreSQL database directly, with the same rules.
+
+The rules (same as the Metabase question, on the Leads_Analysis model):
+  - Total leads       : distinct leads, by the IST hour of date_of_lead
+  - Total First Trade : distinct zynixx_client_id with closure_reason = 'converted',
+                        by the IST hour of converted_at, tag not 'Old Portal_1YT'
+  - Referrals         : the same, only lead_source_1 = 'Referral (HOT)',
+                        split by pool (Sales / Pullback); Unknown = the rest
+  - Total Trade row   : the sum of the rows above it
+  - Total converted lead (today): leads that came in today AND converted today
+
+Every post covers today up to the start of the current hour (IST), so a post at
+11:02 shows everything before 11:00 and leaves the later rows blank.
+
+Usage
+  python hourly_lead_bot.py --once                      build and post one update now
+  python hourly_lead_bot.py --loop                      keep running; post every hour
+  python hourly_lead_bot.py --once --dry-run            build the PNG only, don't post
+  python hourly_lead_bot.py --once --dry-run --at "2026-12-12 11:00"   rebuild a past hour
+"""
+
+import argparse
+import logging
+import os
+import sys
+import time
+import uuid
+from dataclasses import dataclass
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+import pandas as pd
+import requests
+from dotenv import load_dotenv
+from PIL import Image, ImageDraw, ImageFont
+
+# IST has no daylight saving, so a fixed +05:30 offset is exact (and needs no tzdata on Windows).
+IST = timezone(timedelta(hours=5, minutes=30), "IST")
+
+BASE_DIR = Path(__file__).resolve().parent
+log = logging.getLogger("lead_bot")
+
+# --------------------------------------------------------------------------------------
+# Report layout
+# --------------------------------------------------------------------------------------
+TITLE = "Centric (CRM Data)"
+HEADERS = ["Timing in IST", "Total First Trade", "Sales Referrals",
+           "Pull back Referrals", "Unknown Referral", "Total leads"]
+TOTAL_LABEL = "Total Trade"
+CONVERTED_LABEL = "Total converted lead (today)"
+
+# (label, first IST hour, hour it ends before). Matches the snapshot's rows.
+TIME_ROWS = [
+    ("12AM-9AM", 0, 9),
+    ("09AM-10AM", 9, 10),
+    ("10AM-11AM", 10, 11),
+    ("11AM-12PM", 11, 12),
+    ("12PM-01PM", 12, 13),
+    ("01PM-02PM", 13, 14),
+    ("02PM-03PM", 14, 15),
+    ("03PM-04PM", 15, 16),
+    ("04PM-05PM", 16, 17),
+    ("05PM-06PM", 17, 18),
+    ("06PM-07PM", 18, 19),
+]
+# Only added once the clock passes 7 PM, so the rows always cover the whole day so far.
+LATE_ROW = ("07PM-12AM", 19, 24)
+
+REFERRAL_SOURCE = "Referral (HOT)"
+
+# Colours picked from the Excel snapshot.
+GOLD = "#FFC000"
+PEACH = "#F4B084"
+WHITE = "#FFFFFF"
+BLACK = "#000000"
+
+# Every hourly count is a list in this order:
+# [first trades, sales referrals, pull back referrals, unknown referrals, leads]
+ZERO = [0, 0, 0, 0, 0]
+
+
+# --------------------------------------------------------------------------------------
+# Settings
+# --------------------------------------------------------------------------------------
+@dataclass
+class Settings:
+    data_source: str
+    # Metabase
+    metabase_url: str
+    metabase_api_key: str
+    metabase_username: str
+    metabase_password: str
+    card_id: int
+    metabase_database_id: int
+    leads_model_id: int
+    # Database
+    db: dict
+    # Report rules
+    portal_id: str
+    exclude_tag: str
+    # Telegram
+    bot_token: str
+    chat_id: str
+    error_chat_id: str
+    # Schedule and files
+    first_post_hour: int
+    last_post_hour: int
+    post_delay_minutes: int
+    output_dir: Path
+
+
+def load_settings(env_file: Path, need_telegram: bool) -> Settings:
+    load_dotenv(env_file)
+
+    def get(name, default="", required=False):
+        value = os.getenv(name, default)
+        if required and not value:
+            sys.exit(f"Missing {name} in {env_file}. Copy .env.example to .env and fill it in.")
+        return value
+
+    source = get("DATA_SOURCE", "metabase").strip().lower()
+    if source not in ("metabase", "database"):
+        sys.exit(f"DATA_SOURCE must be 'metabase' or 'database', not '{source}'.")
+
+    db = {}
+    if source == "metabase":
+        url = get("METABASE_URL", required=True)
+        if "yourcompany" in url or "example" in url or not url.startswith(("http://", "https://")):
+            sys.exit(f"METABASE_URL is '{url}'. Put your company's real Metabase address there, "
+                     "copied from the browser (e.g. https://metabase.<your company>.com).")
+        if not get("METABASE_API_KEY") and not (get("METABASE_USERNAME") and get("METABASE_PASSWORD")):
+            sys.exit(f"Set METABASE_USERNAME and METABASE_PASSWORD (or METABASE_API_KEY) in {env_file}.")
+    else:
+        db = {
+            "host": get("DB_HOST", required=True),
+            "port": int(get("DB_PORT", "5432")),
+            "dbname": get("DB_NAME", required=True),
+            "user": get("DB_USER", required=True),
+            "password": get("DB_PASSWORD"),
+            "connect_timeout": 15,
+            "options": "-c statement_timeout=120000",  # stop any query after 2 minutes
+        }
+        if get("DB_SSLMODE"):
+            db["sslmode"] = get("DB_SSLMODE")
+
+    portal_id = get("PORTAL_ID", "9d49d719-12e6-489d-89db-c55d325bdfad")
+    uuid.UUID(portal_id)  # stops here if it isn't a valid id
+
+    return Settings(
+        data_source=source,
+        metabase_url=get("METABASE_URL").rstrip("/"),
+        metabase_api_key=get("METABASE_API_KEY"),
+        metabase_username=get("METABASE_USERNAME"),
+        metabase_password=get("METABASE_PASSWORD"),
+        card_id=int(get("METABASE_CARD_ID", "2443")),
+        metabase_database_id=int(get("METABASE_DATABASE_ID", "265")),
+        leads_model_id=int(get("LEADS_MODEL_ID", "1717")),
+        db=db,
+        portal_id=portal_id,
+        exclude_tag=get("EXCLUDE_TAG", "Old Portal_1YT"),
+        bot_token=get("TELEGRAM_BOT_TOKEN", required=need_telegram),
+        chat_id=get("TELEGRAM_CHAT_ID", required=need_telegram),
+        error_chat_id=get("TELEGRAM_ERROR_CHAT_ID"),
+        first_post_hour=int(get("FIRST_POST_HOUR", "9")),
+        last_post_hour=int(get("LAST_POST_HOUR", "19")),
+        post_delay_minutes=int(get("POST_DELAY_MINUTES", "2")),
+        output_dir=BASE_DIR / get("OUTPUT_DIR", "reports"),
+    )
+
+
+def sql_text(value: str) -> str:
+    """A safe SQL string literal for a value from our own settings."""
+    return "'" + value.replace("'", "''") + "'"
+
+
+# --------------------------------------------------------------------------------------
+# Data source 1: Metabase
+# --------------------------------------------------------------------------------------
+# Leads that came in today AND converted today, both before the cutoff.
+# {{#...}} is Metabase's way of using a saved question or model inside SQL.
+CONVERTED_TODAY_SQL = """
+SELECT COUNT(DISTINCT a.zynixx_client_id) AS converted_today
+FROM {{{{#{model_id}-leads-analysis}}}} a
+WHERE a.closure_reason = 'converted'
+  AND a.date_of_lead AT TIME ZONE 'Asia/Kolkata' >= TIMESTAMP '{start}'
+  AND a.date_of_lead AT TIME ZONE 'Asia/Kolkata' <  TIMESTAMP '{cutoff}'
+  AND a.converted_at AT TIME ZONE 'Asia/Kolkata' >= TIMESTAMP '{start}'
+  AND a.converted_at AT TIME ZONE 'Asia/Kolkata' <  TIMESTAMP '{cutoff}'
+  {tag_rule}
+"""
+
+
+class Metabase:
+    def __init__(self, settings: Settings):
+        self.s = settings
+        self.http = requests.Session()
+        if settings.metabase_api_key:
+            self.http.headers["x-api-key"] = settings.metabase_api_key
+        else:
+            resp = self.http.post(f"{settings.metabase_url}/api/session",
+                                  json={"username": settings.metabase_username,
+                                        "password": settings.metabase_password}, timeout=30)
+            if resp.status_code != 200:
+                raise RuntimeError(f"Metabase login failed (HTTP {resp.status_code}). Check METABASE_USERNAME "
+                                   "and METABASE_PASSWORD; if you sign in with Google, use METABASE_API_KEY.")
+            self.http.headers["X-Metabase-Session"] = resp.json()["id"]
+
+    def _rows(self, resp) -> list:
+        """Metabase answers queries as {status, data: {cols, rows}}; return a list of dicts."""
+        if resp.status_code in (401, 403):
+            raise RuntimeError(f"Metabase refused the request (HTTP {resp.status_code}): the account "
+                               "needs permission to run this question and SQL on centric-crm.")
+        resp.raise_for_status()
+        body = resp.json()
+        if body.get("status") != "completed":
+            raise RuntimeError(f"Metabase query failed: {body.get('error', body)}")
+        cols = [c["name"].lower() for c in body["data"]["cols"]]
+        return [dict(zip(cols, row)) for row in body["data"]["rows"]]
+
+    def run_card_for_day(self, day: date) -> list:
+        """Run the saved question with its Date filter set to `day`."""
+        base = f"{self.s.metabase_url}/api/card/{self.s.card_id}"
+        card = self.http.get(base, timeout=30)
+        if card.status_code in (401, 403, 404):
+            raise RuntimeError(f"Can't open Metabase question {self.s.card_id} (HTTP {card.status_code}).")
+        card.raise_for_status()
+        param = {"type": "date/single", "target": ["variable", ["template-tag", "Date"]],
+                 "value": day.isoformat()}
+        for p in card.json().get("parameters") or []:
+            if p.get("slug", "").lower() == "date" or p.get("name", "").lower() == "date":
+                param.update(id=p["id"], type=p.get("type", "date/single"), target=p["target"])
+        return self._rows(self.http.post(f"{base}/query", json={"parameters": [param]}, timeout=180))
+
+    def run_sql(self, sql: str) -> list:
+        """Run SQL on centric-crm through Metabase; {{#<model id>-...}} refers to the Leads_Analysis model."""
+        tag = f"#{self.s.leads_model_id}-leads-analysis"
+        payload = {
+            "database": self.s.metabase_database_id,
+            "type": "native",
+            "native": {"query": sql,
+                       "template-tags": {tag: {"id": str(uuid.uuid4()), "name": tag,
+                                               "display-name": "Leads Analysis", "type": "card",
+                                               "card-id": self.s.leads_model_id}}},
+        }
+        return self._rows(self.http.post(f"{self.s.metabase_url}/api/dataset", json=payload, timeout=180))
+
+
+def hourly_from_metabase(settings: Settings, day: date, cutoff: datetime):
+    mb = Metabase(settings)
+
+    hourly = {}
+    for row in mb.run_card_for_day(day):
+        hour = str(row["hour"]).strip()
+        if not hour.replace(".", "").isdigit():   # skip the "Grand Total" row
+            continue
+        hourly[int(float(hour))] = [int(row["conversion_count"] or 0), int(row["sales_count"] or 0),
+                                    int(row["pullback_count"] or 0), int(row["unknown_count"] or 0),
+                                    int(row["lead_count"] or 0)]
+
+    start = datetime.combine(day, datetime.min.time())
+    sql = CONVERTED_TODAY_SQL.format(
+        model_id=settings.leads_model_id,
+        start=start.strftime("%Y-%m-%d %H:%M:%S"),
+        cutoff=cutoff.strftime("%Y-%m-%d %H:%M:%S"),
+        tag_rule=f"AND a.tag IS DISTINCT FROM {sql_text(settings.exclude_tag)}" if settings.exclude_tag else "",
+    )
+    converted_today = int(mb.run_sql(sql)[0]["converted_today"] or 0)
+    return hourly, converted_today
+
+
+# --------------------------------------------------------------------------------------
+# Data source 2: the database directly
+#
+# The Leads_Analysis model, trimmed to the columns this report needs. Same joins and rules as
+# the Metabase model (#1717), minus the portals and follow_ups joins and the columns nothing
+# here uses: those only added duplicate rows, which DISTINCT removed anyway.
+# Nested subqueries, no CTEs. '%%' is a literal '%' (psycopg2 uses %(name)s for parameters).
+# --------------------------------------------------------------------------------------
+DAY_SQL = """
+SELECT
+    la.lead_id,
+    la.lead_time_ist,
+    la.converted_time_ist,
+    la.closure_reason,
+    la.zynixx_client_id,
+    la.lead_source_1,
+    la.pool,
+    la.tag
+FROM (
+    SELECT DISTINCT
+        l.id                                        AS lead_id,
+        l.date_of_lead AT TIME ZONE 'Asia/Kolkata'  AS lead_time_ist,
+        (CASE WHEN ctp.arc_client_id IS NULL THEN ctp.first_trade_date
+              ELSE l.converted_at END) AT TIME ZONE 'Asia/Kolkata' AS converted_time_ist,
+        l.closure_reason,
+        ctp.zynixx_client_id,
+        CASE WHEN s2.name IS NULL THEN 'Unknown' ELSE s2.name END AS lead_source_1,
+        CASE
+            WHEN ur_agg.roles LIKE '%%Sales%%'     THEN 'Sales'
+            WHEN ur_agg.roles LIKE '%%SM%%'        THEN 'Sales'
+            WHEN ur_agg.roles LIKE '%%Retention%%' THEN 'Pullback'
+            WHEN ur_agg.roles LIKE '%%RM%%'        THEN 'Pullback'
+            WHEN ur_agg.roles LIKE '%%Quality%%'   THEN 'Quality'
+            ELSE 'Unknown'
+        END                                         AS pool,
+        lt.name                                     AS tag
+    FROM leads l
+    LEFT JOIN sources s1                     ON l.source_two_id = s1.id
+    LEFT JOIN sources s2                     ON s1.parent_id = s2.id
+    LEFT JOIN user_profiles up               ON l.follow_up_owner_id = up.user_id
+    LEFT JOIN customer_trading_profiles ctp  ON l.customer_id = ctp.customer_id
+    LEFT JOIN (
+        SELECT ur.user_id, string_agg(r.name, ', ') AS roles
+        FROM user_roles ur
+        JOIN roles r ON ur.role_id = r.id
+        GROUP BY ur.user_id
+    ) ur_agg                                 ON up.user_id = ur_agg.user_id
+    LEFT JOIN lead_tag_assignments lta       ON l.id = lta.lead_id
+    LEFT JOIN lead_tags lt                   ON lta.tag_id = lt.id
+    WHERE l.portal_id = %(portal_id)s
+      AND l.deleted_at IS NULL
+) la
+WHERE la.lead_time_ist::date = %(day)s
+   OR la.converted_time_ist::date = %(day)s
+"""
+
+COLUMNS = ["lead_id", "lead_time", "converted_time", "closure_reason",
+           "zynixx_client_id", "lead_source_1", "pool", "tag"]
+
+
+def fetch_day(settings: Settings, day: date) -> pd.DataFrame:
+    """Every lead that came in on `day` or converted on `day` (IST), one row per lead and tag."""
+    import psycopg2  # only needed for DATA_SOURCE=database
+
+    conn = psycopg2.connect(**settings.db)
+    try:
+        conn.set_session(readonly=True)  # the bot never writes
+        with conn.cursor() as cur:
+            cur.execute(DAY_SQL, {"portal_id": settings.portal_id, "day": day})
+            rows = cur.fetchall()
+    finally:
+        conn.close()
+
+    df = pd.DataFrame(rows, columns=COLUMNS)
+    df["lead_time"] = pd.to_datetime(df["lead_time"])
+    df["converted_time"] = pd.to_datetime(df["converted_time"])
+    return df
+
+
+def split_window(df: pd.DataFrame, day: date, cutoff: datetime, exclude_tag: str):
+    """Today's leads and today's conversions, both before the cutoff, with an `hour` column."""
+    lead_mask = (df["lead_time"].dt.date == day) & (df["lead_time"] < cutoff)
+    leads = df.loc[lead_mask].copy()
+    leads["hour"] = leads["lead_time"].dt.hour
+
+    conv_mask = ((df["converted_time"].dt.date == day)
+                 & (df["converted_time"] < cutoff)
+                 & (df["closure_reason"] == "converted"))
+    if exclude_tag:
+        # SQL "tag IS DISTINCT FROM ...": a missing tag is kept.
+        conv_mask &= df["tag"].ne(exclude_tag)
+    conv = df.loc[conv_mask].copy()
+    conv["hour"] = conv["converted_time"].dt.hour
+    return leads, conv
+
+
+def count_hours(leads: pd.DataFrame, conv: pd.DataFrame, start: int, end: int) -> list:
+    """[first trades, sales, pull back, unknown, leads] for IST hours start <= h < end."""
+    lead_rows = leads[(leads["hour"] >= start) & (leads["hour"] < end)]
+    conv_rows = conv[(conv["hour"] >= start) & (conv["hour"] < end)]
+    referrals = conv_rows[conv_rows["lead_source_1"] == REFERRAL_SOURCE]
+
+    first_trades = conv_rows["zynixx_client_id"].nunique()      # NULL ids are not counted, as in SQL
+    referral_total = referrals["zynixx_client_id"].nunique()
+    pullback = referrals.loc[referrals["pool"] == "Pullback", "zynixx_client_id"].nunique()
+    sales = referrals.loc[referrals["pool"] == "Sales", "zynixx_client_id"].nunique()
+    unknown = referral_total - (pullback + sales)
+    total_leads = lead_rows["lead_id"].nunique()
+    return [first_trades, sales, pullback, unknown, total_leads]
+
+
+def hourly_from_database(settings: Settings, day: date, cutoff: datetime):
+    df = fetch_day(settings, day)
+    leads, conv = split_window(df, day, cutoff, settings.exclude_tag)
+    hourly = {h: count_hours(leads, conv, h, h + 1) for h in range(24)}
+    from_today = conv[(conv["lead_time"].dt.date == day) & (conv["lead_time"] < cutoff)]
+    return hourly, from_today["zynixx_client_id"].nunique()
+
+
+# --------------------------------------------------------------------------------------
+# The table
+# --------------------------------------------------------------------------------------
+@dataclass
+class Report:
+    day: date
+    cutoff: datetime                 # IST, naive; data is counted strictly before this
+    rows: list                       # [(label, [first, sales, pullback, unknown, leads] or None)]
+    totals: list                     # [first, sales, pullback, unknown, leads]
+    converted_today: int
+
+
+def build_report(hourly: dict, converted_today: int, day: date, cutoff: datetime) -> Report:
+    """Group the hourly counts into the snapshot's rows; hours from the cutoff on stay blank."""
+    hours_done = int((cutoff - datetime.combine(day, datetime.min.time())) / timedelta(hours=1))
+
+    time_rows = list(TIME_ROWS)
+    if hours_done > LATE_ROW[1]:
+        time_rows.append(LATE_ROW)
+
+    rows = []
+    totals = list(ZERO)
+    for label, start, end in time_rows:
+        if start >= hours_done:
+            rows.append((label, None))
+            continue
+        values = list(ZERO)
+        for h in range(start, min(end, hours_done)):
+            values = [a + b for a, b in zip(values, hourly.get(h, ZERO))]
+        rows.append((label, values))
+        totals = [a + b for a, b in zip(totals, values)]
+
+    return Report(day=day, cutoff=cutoff, rows=rows, totals=totals, converted_today=int(converted_today))
+
+
+# --------------------------------------------------------------------------------------
+# Picture
+# --------------------------------------------------------------------------------------
+SCALE = 2          # draw at 2x so the text stays sharp on phones
+FONT_SIZE = 14
+ROW_H = 24
+PAD = 12
+MARGIN = 10
+
+
+def load_font(bold: bool, size: int):
+    names = (["calibrib.ttf", "Carlito-Bold.ttf", "arialbd.ttf", "LiberationSans-Bold.ttf", "DejaVuSans-Bold.ttf"]
+             if bold else
+             ["calibri.ttf", "Carlito-Regular.ttf", "arial.ttf", "LiberationSans-Regular.ttf", "DejaVuSans.ttf"])
+    # "" = system font path; /mnt/c/... = Windows fonts seen from Ubuntu (WSL)
+    folders = ["", "C:/Windows/Fonts/", "/mnt/c/Windows/Fonts/", "/usr/share/fonts/truetype/crosextra/",
+               "/usr/share/fonts/truetype/liberation/", "/usr/share/fonts/truetype/dejavu/"]
+    for name in names:
+        for folder in folders:
+            try:
+                return ImageFont.truetype(folder + name, size)
+            except OSError:
+                continue
+    return ImageFont.load_default(size)
+
+
+def render_png(report: Report, path: Path) -> Path:
+    s = SCALE
+    regular = load_font(False, FONT_SIZE * s)
+    bold = load_font(True, FONT_SIZE * s)
+    row_h = ROW_H * s
+
+    def text_w(text, font):
+        left, _, right, _ = font.getbbox(text)
+        return right - left
+
+    def fmt(values):
+        return [""] * 5 if values is None else [f"{v:,}" for v in values]
+
+    body = [[label] + fmt(values) for label, values in report.rows]
+    total = [TOTAL_LABEL] + fmt(report.totals)
+
+    # Column widths: fit the widest text in each column, never narrower than 120 px.
+    widths = []
+    for c in range(len(HEADERS)):
+        w = max([text_w(r[c], regular) for r in body]
+                + [text_w(HEADERS[c], bold), text_w(total[c], bold), 120 * s])
+        widths.append(w + 2 * PAD * s)
+    widths[1] = max(widths[1], text_w(CONVERTED_LABEL, bold) + 2 * PAD * s)
+
+    n_rows = 3 + len(body) + 2               # title, date, header, body, total, converted
+    width = sum(widths) + 2 * MARGIN * s
+    height = n_rows * row_h + 2 * MARGIN * s
+    img = Image.new("RGB", (width, height), WHITE)
+    draw = ImageDraw.Draw(img)
+    line = max(1, s)
+
+    xs = [MARGIN * s]
+    for w in widths:
+        xs.append(xs[-1] + w)
+
+    def cell(c0, c1, y, text, fill, font):
+        """Draw one cell spanning columns c0..c1 (inclusive) on the row starting at y."""
+        x0, x1 = xs[c0], xs[c1 + 1]
+        draw.rectangle([x0, y, x1, y + row_h], fill=fill, outline=BLACK, width=line)
+        if text:
+            draw.text(((x0 + x1) / 2, y + row_h / 2), text, font=font, fill=BLACK, anchor="mm")
+
+    last = len(HEADERS) - 1
+    y = MARGIN * s
+    cell(0, last, y, TITLE, GOLD, bold); y += row_h
+    cell(0, last, y, report.day.strftime("%d/%m/%Y"), PEACH, bold); y += row_h
+    for c, h in enumerate(HEADERS):
+        cell(c, c, y, h, PEACH, bold)
+    y += row_h
+    for r in body:
+        for c, text in enumerate(r):
+            cell(c, c, y, text, WHITE, regular)
+        y += row_h
+    for c, text in enumerate(total):
+        cell(c, c, y, text, PEACH, bold)
+    y += row_h
+    # Last line, as in the snapshot: label under column 2, value across columns 3-5.
+    cell(1, 1, y, CONVERTED_LABEL, PEACH, bold)
+    cell(2, 4, y, f"{report.converted_today:,}", PEACH, bold)
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(path)
+    return path
+
+
+# --------------------------------------------------------------------------------------
+# Telegram
+# --------------------------------------------------------------------------------------
+def telegram_call(token: str, method: str, data: dict, files: dict = None):
+    url = f"https://api.telegram.org/bot{token}/{method}"
+    for attempt in (1, 2):
+        try:
+            resp = requests.post(url, data=data, files=files, timeout=60)
+            body = resp.json()
+            if body.get("ok"):
+                return body
+            raise RuntimeError(f"Telegram said: {body.get('description', resp.status_code)}")
+        except (requests.RequestException, ValueError, RuntimeError) as exc:
+            if attempt == 2:
+                raise RuntimeError(f"Telegram {method} failed: {exc}") from None
+            time.sleep(10)
+            if files:  # rewind file handles before the retry
+                for f in files.values():
+                    f.seek(0)
+
+
+def send_photo(settings: Settings, png: Path, caption: str):
+    with open(png, "rb") as f:
+        telegram_call(settings.bot_token, "sendPhoto",
+                      {"chat_id": settings.chat_id, "caption": caption}, {"photo": f})
+
+
+def send_error(settings: Settings, text: str):
+    if settings.error_chat_id and settings.bot_token:
+        try:
+            telegram_call(settings.bot_token, "sendMessage",
+                          {"chat_id": settings.error_chat_id, "text": text[:4000]})
+        except RuntimeError:
+            log.exception("Could not send the error message either")
+
+
+# --------------------------------------------------------------------------------------
+# Running
+# --------------------------------------------------------------------------------------
+def report_window(at: datetime):
+    """The report covers the IST day up to the start of the hour `at` falls in."""
+    cutoff = at.astimezone(IST).replace(minute=0, second=0, microsecond=0, tzinfo=None)
+    day = (cutoff - timedelta(minutes=1)).date()   # a midnight cutoff means "all of yesterday"
+    return day, cutoff
+
+
+def run_once(settings: Settings, at: datetime, dry_run: bool) -> Path:
+    day, cutoff = report_window(at)
+    log.info("Building report for %s up to %s IST from %s", day, cutoff.strftime("%H:%M"), settings.data_source)
+
+    if settings.data_source == "metabase":
+        hourly, converted_today = hourly_from_metabase(settings, day, cutoff)
+    else:
+        hourly, converted_today = hourly_from_database(settings, day, cutoff)
+
+    report = build_report(hourly, converted_today, day, cutoff)
+    png = render_png(report, settings.output_dir / f"hourly_{day:%Y-%m-%d}_{cutoff:%H%M}.png")
+    log.info("First trades %s, leads %s, converted today %s -> %s",
+             report.totals[0], report.totals[4], report.converted_today, png.name)
+
+    if dry_run:
+        log.info("Dry run: not posting. Picture saved at %s", png)
+        return png
+
+    up_to = (cutoff - timedelta(minutes=1)) if cutoff.hour == 0 else cutoff
+    caption = f"Hourly lead update | {day:%d %b %Y} | up to {up_to:%I:%M %p} IST"
+    send_photo(settings, png, caption)
+    log.info("Posted to Telegram")
+    return png
+
+
+def run_loop(settings: Settings, dry_run: bool):
+    log.info("Running every hour, posting from %02d:%02d to %02d:%02d IST",
+             settings.first_post_hour, settings.post_delay_minutes,
+             settings.last_post_hour, settings.post_delay_minutes)
+    while True:
+        now = datetime.now(IST)
+        next_run = now.replace(minute=settings.post_delay_minutes, second=0, microsecond=0)
+        if next_run <= now:
+            next_run += timedelta(hours=1)
+
+        # Sleep in short steps so a laptop that slept through the hour catches up.
+        while datetime.now(IST) < next_run:
+            time.sleep(min(60, max(1, (next_run - datetime.now(IST)).total_seconds())))
+
+        if not (settings.first_post_hour <= next_run.hour <= settings.last_post_hour):
+            continue
+        try:
+            run_once(settings, next_run, dry_run)
+        except Exception as exc:  # keep the loop alive; the next hour tries again
+            log.exception("Hourly update failed")
+            send_error(settings, f"Hourly lead update failed at {next_run:%d %b %H:%M} IST: {exc}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Post the hourly lead table to Telegram.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--once", action="store_true", help="build and post one update now (default)")
+    mode.add_argument("--loop", action="store_true", help="keep running and post every hour")
+    parser.add_argument("--dry-run", action="store_true", help="save the PNG but don't post it")
+    parser.add_argument("--at", help='pretend it is this IST time, e.g. "2026-12-12 11:00" (with --once)')
+    parser.add_argument("--env", default=str(BASE_DIR / ".env"), help="path to the .env file")
+    args = parser.parse_args()
+
+    logs = BASE_DIR / "logs"
+    logs.mkdir(exist_ok=True)
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s",
+                        handlers=[logging.StreamHandler(), logging.FileHandler(logs / "bot.log", encoding="utf-8")])
+
+    settings = load_settings(Path(args.env), need_telegram=not args.dry_run)
+
+    if args.loop:
+        run_loop(settings, args.dry_run)
+        return
+
+    at = datetime.now(IST)
+    if args.at:
+        at = datetime.strptime(args.at, "%Y-%m-%d %H:%M").replace(tzinfo=IST)
+    try:
+        run_once(settings, at, args.dry_run)
+    except Exception as exc:
+        log.exception("Hourly update failed")
+        send_error(settings, f"Hourly lead update failed: {exc}")
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
