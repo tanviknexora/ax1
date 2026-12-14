@@ -1,0 +1,455 @@
+2026-12-12 12:41:43,898 INFO Building report for 2026-12-12 up to 18:00 IST from metabase
+2026-12-12 12:41:44,544 ERROR Hourly update failed
+Traceback (most recent call last):
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 642, in main
+    run_once(settings, at, args.dry_run)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 574, in run_once
+    hourly, converted_today = hourly_from_metabase(settings, day, cutoff)
+                              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 256, in hourly_from_metabase
+    mb = Metabase(settings)
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 211, in __init__
+    raise RuntimeError(f"Metabase login failed (HTTP {resp.status_code}). Check METABASE_USERNAME "
+                       "and METABASE_PASSWORD; if you sign in with Google, use METABASE_API_KEY.")
+RuntimeError: Metabase login failed (HTTP 401). Check METABASE_USERNAME and METABASE_PASSWORD; if you sign in with Google, use METABASE_API_KEY.
+2026-12-12 12:50:44,511 INFO Building report for 2026-12-12 up to 18:00 IST from metabase
+2026-12-12 12:50:45,299 ERROR Hourly update failed
+Traceback (most recent call last):
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 642, in main
+    run_once(settings, at, args.dry_run)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 574, in run_once
+    hourly, converted_today = hourly_from_metabase(settings, day, cutoff)
+                              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 256, in hourly_from_metabase
+    mb = Metabase(settings)
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 211, in __init__
+    raise RuntimeError(f"Metabase login failed (HTTP {resp.status_code}). Check METABASE_USERNAME "
+                       "and METABASE_PASSWORD; if you sign in with Google, use METABASE_API_KEY.")
+RuntimeError: Metabase login failed (HTTP 405). Check METABASE_USERNAME and METABASE_PASSWORD; if you sign in with Google, use METABASE_API_KEY.
+2026-12-12 12:56:04,390 INFO Building report for 2026-12-12 up to 18:00 IST from metabase
+2026-12-12 12:56:05,187 ERROR Hourly update failed
+Traceback (most recent call last):
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 645, in main
+    run_once(settings, at, args.dry_run)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 577, in run_once
+    hourly, converted_today = hourly_from_metabase(settings, day, cutoff)
+                              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 259, in hourly_from_metabase
+    mb = Metabase(settings)
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 214, in __init__
+    raise RuntimeError(f"Metabase login failed (HTTP {resp.status_code}). Check METABASE_USERNAME "
+                       "and METABASE_PASSWORD; if you sign in with Google, use METABASE_API_KEY.")
+RuntimeError: Metabase login failed (HTTP 401). Check METABASE_USERNAME and METABASE_PASSWORD; if you sign in with Google, use METABASE_API_KEY.
+2026-12-12 13:35:15,198 INFO Building report for 2026-12-12 up to 19:00 IST from metabase
+2026-12-12 13:35:15,586 ERROR Hourly update failed
+Traceback (most recent call last):
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 645, in main
+    run_once(settings, at, args.dry_run)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 577, in run_once
+    hourly, converted_today = hourly_from_metabase(settings, day, cutoff)
+                              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 259, in hourly_from_metabase
+    mb = Metabase(settings)
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 214, in __init__
+    raise RuntimeError(f"Metabase login failed (HTTP {resp.status_code}). Check METABASE_USERNAME "
+                       "and METABASE_PASSWORD; if you sign in with Google, use METABASE_API_KEY.")
+RuntimeError: Metabase login failed (HTTP 401). Check METABASE_USERNAME and METABASE_PASSWORD; if you sign in with Google, use METABASE_API_KEY.
+2026-12-12 13:57:19,013 INFO Building report for 2026-12-12 up to 19:00 IST from metabase
+2026-12-12 13:57:19,602 ERROR Hourly update failed
+Traceback (most recent call last):
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 757, in main
+    run_once(settings, at, args.dry_run)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 689, in run_once
+    hourly, converted_today = hourly_from_metabase(settings, day, cutoff)
+                              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 504, in hourly_from_metabase
+    mb = Metabase(settings)
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 214, in __init__
+    raise RuntimeError(f"Metabase login failed (HTTP {resp.status_code}): {resp.text[:300]} | "
+                       f"user={settings.metabase_username!r}, password length={len(settings.metabase_password)}. "
+                       "Check METABASE_USERNAME and METABASE_PASSWORD; if you sign in with Google, use METABASE_API_KEY.")
+RuntimeError: Metabase login failed (HTTP 401): {"errors":{"password":"did not match stored password"}} | user='tanvik@gmail.com', password length=20. Check METABASE_USERNAME and METABASE_PASSWORD; if you sign in with Google, use METABASE_API_KEY.
+2026-12-12 13:59:53,101 INFO Building report for 2026-12-12 up to 19:00 IST from metabase
+2026-12-12 13:59:58,387 INFO First trades 25, leads 426, converted today 10 -> hourly_2026-12-12_1900.png
+2026-12-12 13:59:58,388 INFO Dry run: not posting. Picture saved at /mnt/c/Users/Administrator/Videos/Office/lead_bot/reports/hourly_2026-12-12_1900.png
+2026-12-12 14:03:30,444 INFO Command /sources from None: 2026-12-11 to 2026-12-11
+2026-12-12 14:04:01,886 INFO Answering commands from chats: -5246063404
+2026-12-12 14:04:01,887 INFO Running every hour, posting from 09:02 to 19:02 IST
+2026-12-12 14:04:47,902 INFO Command /sources from -5246063404: 2026-12-12 to 2026-12-12
+2026-12-12 14:10:03,212 WARNING Could not read Telegram messages: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2026-12-12 14:16:00,357 INFO Answering commands from chats: -5246063404
+2026-12-12 14:16:00,359 INFO Running every hour, posting from 09:02 to 19:02 IST
+2026-12-12 15:03:09,058 WARNING Could not read Telegram messages: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2026-12-12 15:14:14,529 WARNING Could not read Telegram messages: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2026-12-12 16:55:37,892 WARNING Could not read Telegram messages: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2026-12-12 18:52:16,811 WARNING Could not read Telegram messages: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2026-12-12 19:26:05,667 WARNING Could not read Telegram messages: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2026-12-12 20:07:21,641 WARNING Could not read Telegram messages: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2026-12-14 04:49:14,727 INFO Answering commands from chats: -5246063404
+2026-12-14 04:49:14,728 INFO Running every hour, posting from 09:02 to 19:02 IST
+2026-12-14 04:51:44,506 ERROR Command '/hourly 2026-12-13' failed
+Traceback (most recent call last):
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 948, in poll
+    handle_command(self.s, chat_id, text)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 890, in handle_command
+    hourly, converted_today = hourly_from_metabase(settings, day, cutoff)
+                              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 514, in hourly_from_metabase
+    mb = Metabase(settings)
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 218, in __init__
+    raise RuntimeError(f"Metabase login failed (HTTP {resp.status_code}): {resp.text[:300]} | "
+                       f"user={settings.metabase_username!r}, password length={len(settings.metabase_password)}. "
+                       "Check METABASE_USERNAME and METABASE_PASSWORD; if you sign in with Google, use METABASE_API_KEY.")
+RuntimeError: Metabase login failed (HTTP 405): <html>
+<head><title>405 Not Allowed</title></head>
+<body>
+<center><h1>405 Not Allowed</h1></center>
+<hr><center>nginx/1.21.6</center>
+</body>
+</html>
+ | user='tanvik@nexora.live', password length=15. Check METABASE_USERNAME and METABASE_PASSWORD; if you sign in with Google, use METABASE_API_KEY.
+2026-12-14 07:58:53,020 INFO Answering commands from chats: -5246063404
+2026-12-14 07:58:53,021 INFO Running every hour, posting from 09:02 to 19:02 IST
+2026-12-14 08:06:24,133 INFO Ignored '/hourly' from chat 9083835156 (not in TELEGRAM_CHAT_ID / ALLOWED_CHAT_IDS)
+2026-12-14 08:07:43,826 INFO Answering commands from chats: -5246063404, 9083835156
+2026-12-14 08:07:43,827 INFO Running every hour, posting from 09:02 to 19:02 IST
+2026-12-14 08:07:55,243 ERROR Command '/hourly' failed
+Traceback (most recent call last):
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 1031, in poll
+    handle_command(self.s, chat_id, text)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 973, in handle_command
+    hourly, converted_today = hourly_from_metabase(settings, day, cutoff)
+                              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 518, in hourly_from_metabase
+    mb = Metabase(settings)
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 218, in __init__
+    raise RuntimeError(f"Metabase server refused the login request (HTTP {resp.status_code}). "
+                       f"This is not a wrong password: check that {settings.metabase_url} opens "
+                       "in a browser; the server may be down or the address may have changed.")
+RuntimeError: Metabase server refused the login request (HTTP 405). This is not a wrong password: check that https://nebular-aft.metabaseapp.com opens in a browser; the server may be down or the address may have changed.
+2026-12-14 08:32:00,928 INFO Building report for 2026-12-14 up to 14:00 IST from metabase
+2026-12-14 08:32:01,226 ERROR Hourly update failed
+Traceback (most recent call last):
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 1097, in run_loop
+    return "unknown", "today"
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 1055, in run_once
+    "Start it with: ollama serve") from None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 518, in hourly_from_metabase
+    mb = Metabase(settings)
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 218, in __init__
+    raise RuntimeError(f"Metabase server refused the login request (HTTP {resp.status_code}). "
+                       f"This is not a wrong password: check that {settings.metabase_url} opens "
+                       "in a browser; the server may be down or the address may have changed.")
+RuntimeError: Metabase server refused the login request (HTTP 405). This is not a wrong password: check that https://nebular-aft.metabaseapp.com opens in a browser; the server may be down or the address may have changed.
+2026-12-14 08:44:03,574 INFO Answering commands from chats: -5246063404, 9083835156
+2026-12-14 08:44:03,575 INFO Running every hour, posting from 09:02 to 19:02 IST
+2026-12-14 08:44:25,549 INFO Question from 9083835156: 'hi' -> unknown today (routing 16.7s)
+2026-12-14 08:44:53,812 INFO Question from 9083835156: 'what does ftd mean.. how is it calculated' -> explain today (routing 2.1s)
+2026-12-14 08:45:28,162 INFO Question from 9083835156: 'is the metabse ready to give the data?' -> unknown today (routing 2.1s)
+2026-12-14 09:00:34,908 INFO Question from 9083835156: 'is the metabse ready to give the data?' -> unknown today (routing 16.2s)
+2026-12-14 09:01:03,966 INFO Answering commands from chats: -5246063404, 9083835156
+2026-12-14 09:01:03,967 INFO Running every hour, posting from 09:02 to 19:02 IST
+2026-12-14 09:01:14,997 INFO Question from 9083835156: 'is the metabse ready to give the data?' -> status today (routing 8.2s)
+2026-12-14 09:01:27,277 INFO Answered 'is the metabse ready to give the data?': routing 8.2s, data 0.5s, writing 11.8s
+2026-12-14 09:05:31,933 INFO Question from 9083835156: 'provide me the hourly lead report' -> hourly today (routing 7.8s)
+2026-12-14 09:06:27,389 INFO Answered 'provide me the hourly lead report': routing 7.8s, data 5.5s, writing 50.0s
+2026-12-14 09:29:36,557 INFO Answering commands from chats: -5246063404, 9083835156; private chats of: @pankaj_nex
+2026-12-14 09:29:36,560 INFO Running every hour, posting from 09:02 to 19:02 IST
+2026-12-14 09:30:44,834 INFO Question from 9083835156: 'when will be the next update in the group' -> chat today (routing 16.3s)
+2026-12-14 09:30:56,752 INFO Answered 'when will be the next update in the group': routing 16.3s, data 0.0s, writing 11.9s
+2026-12-14 09:32:00,079 INFO Building report for 2026-12-14 up to 15:00 IST from metabase
+2026-12-14 09:32:05,824 INFO First trades 72, leads 148, converted today 11 -> hourly_2026-12-14_1500.png
+2026-12-14 09:32:06,587 INFO Posted to Telegram
+2026-12-14 09:34:25,080 INFO Question from 9083835156: 'could you send me the lead surce wise conversions' -> sources today (routing 6.8s)
+2026-12-14 09:34:25,081 INFO Source report: 2026-12-14 to 2026-12-14
+2026-12-14 09:35:14,027 INFO Answered 'could you send me the lead surce wise conversions': routing 6.8s, data 3.8s, writing 45.2s
+2026-12-14 09:35:40,322 INFO Source report: 2026-12-14 to 2026-12-14
+2026-12-14 10:32:01,391 INFO Building report for 2026-12-14 up to 16:00 IST from metabase
+2026-12-14 10:32:06,096 INFO First trades 75, leads 159, converted today 11 -> hourly_2026-12-14_1600.png
+2026-12-14 10:32:06,874 INFO Posted to Telegram
+2026-12-14 10:34:14,923 INFO Question from 9083835156: 'could you give me hourly report now' -> hourly today (routing 18.7s)
+2026-12-14 10:35:15,920 INFO Answered 'could you give me hourly report now': routing 18.7s, data 3.5s, writing 57.5s
+2026-12-14 10:36:54,005 INFO Source report: 2026-12-14 to 2026-12-14
+2026-12-14 10:42:22,898 INFO Source report: 2026-12-14 to 2026-12-14 (detail)
+2026-12-14 10:51:38,878 INFO Question from 9083835156: 'how many referrals came on last sunday' -> sources 2026-12-10 (routing 20.2s)
+2026-12-14 10:51:38,886 INFO Source report: 2026-12-10 to 2026-12-10
+2026-12-14 10:52:14,929 INFO Answered 'how many referrals came on last sunday': routing 20.2s, data 3.3s, writing 32.7s
+2026-12-14 10:53:07,772 INFO Question from 9083835156: 'i wanted the aggregated count of referral conversions on last sunday' -> sources 2026-12-10 2026-12-10 (routing 11.1s)
+2026-12-14 10:53:07,773 INFO Source report: 2026-12-10 to 2026-12-10
+2026-12-14 10:53:32,063 INFO Answered 'i wanted the aggregated count of referral conversions on last sunday': routing 11.1s, data 4.6s, writing 19.7s
+2026-12-14 11:14:11,320 INFO Answering commands from chats: -5246063404, 9083835156; private chats of: @pankaj_nex
+2026-12-14 11:14:11,325 INFO Running every hour, posting from 09:02 to 19:02 IST
+2026-12-14 11:14:19,243 INFO Ollama model loaded and kept in memory
+2026-12-14 11:14:47,947 INFO Period for 'i wanted the aggregated count of referral conversions on last sunday': AI said '2026-12-09', using '2026-12-13'
+2026-12-14 11:14:47,948 INFO Question from 9083835156: 'i wanted the aggregated count of referral conversions on last sunday' -> sources 2026-12-13 (routing 19.4s)
+2026-12-14 11:14:47,949 INFO Source report: 2026-12-13 to 2026-12-13
+2026-12-14 11:15:21,110 INFO Answered 'i wanted the aggregated count of referral conversions on last sunday': routing 19.4s, data 3.6s, writing 29.6s
+2026-12-14 11:15:21,549 INFO Handled 'i wanted the aggregated count of referral conversions on las' for 9083835156 in 53.4s
+2026-12-14 11:16:13,192 INFO Question from 9083835156: 'what was the actual conversion on that date for referrals' -> sources 2026-12-13 (routing 19.6s)
+2026-12-14 11:16:13,194 INFO Source report: 2026-12-13 to 2026-12-13
+2026-12-14 11:16:13,195 INFO Data for 2026-12-13 to 2026-12-13 from cache
+2026-12-14 11:16:40,836 INFO Answered 'what was the actual conversion on that date for referrals': routing 19.6s, data 0.1s, writing 27.6s
+2026-12-14 11:16:41,461 INFO Handled 'what was the actual conversion on that date for referrals' for 9083835156 in 48.4s
+2026-12-14 11:19:21,007 INFO Answering commands from chats: -5246063404, 9083835156; private chats of: @pankaj_nex
+2026-12-14 11:19:21,008 INFO Running every hour, posting from 09:02 to 19:02 IST
+2026-12-14 11:19:21,040 INFO Ollama model loaded and kept in memory
+2026-12-14 11:20:53,019 INFO Period for 'what was the actual conversion for referral on last sunday and aggregate conversion of refferral on the same date': AI said '2026-12-09', using '2026-12-13'
+2026-12-14 11:20:53,022 INFO Question from 9083835156: 'what was the actual conversion for referral on last sunday and aggregate conversion of refferral on the same date' -> sources 2026-12-13 (routing 30.1s)
+2026-12-14 11:20:53,025 INFO Source report: 2026-12-13 to 2026-12-13
+2026-12-14 11:21:28,373 INFO Answered 'what was the actual conversion for referral on last sunday and aggregate conversion of refferral on the same date': routing 30.1s, data 3.1s, writing 32.3s
+2026-12-14 11:21:28,827 INFO Handled 'what was the actual conversion for referral on last sunday a' for 9083835156 in 66.3s
+2026-12-14 11:32:00,314 INFO Building report for 2026-12-14 up to 17:00 IST from metabase
+2026-12-14 11:32:00,437 ERROR Hourly update failed
+Traceback (most recent call last):
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.14/http/client.py", line 1459, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socket.py", line 725, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/.venv/lib/python3.14/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/.venv/lib/python3.14/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/.venv/lib/python3.14/site-packages/urllib3/util/util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.14/http/client.py", line 1459, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socket.py", line 725, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+urllib3.exceptions.ProtocolError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 1612, in run_loop
+    run_once(settings, next_run, dry_run)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 1570, in run_once
+    hourly, converted_today = hourly_from_metabase(settings, day, cutoff)
+                              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 582, in hourly_from_metabase
+    df = fetch_day_metabase(settings, mb, day)
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 472, in fetch_day_metabase
+    return fetch_range_metabase(settings, mb, day, day)
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 492, in fetch_range_metabase
+    df = _fetch_range_metabase(settings, mb, first_day, last_day)
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 508, in _fetch_range_metabase
+    leads = mb.run_query(T_LEADS, {
+        "fields": [fld(k) for k in ("lead_id", "date_of_lead", "converted_at", "closure_reason",
+    ...<20 lines>...
+        "follow_up_owner_id", "zynixx_client_id", "ctp_arc_client_id", "first_trade_date",
+        "source_2_name", "source_1_name"])
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/hourly_lead_bot.py", line 287, in run_query
+    resp = self.http.post(f"{self.s.metabase_url}/api/dataset", json=payload, timeout=180)
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/.venv/lib/python3.14/site-packages/requests/sessions.py", line 712, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/.venv/lib/python3.14/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/.venv/lib/python3.14/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/mnt/c/Users/Administrator/Videos/Office/lead_bot/.venv/lib/python3.14/site-packages/requests/adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2026-12-14 11:50:45,079 INFO Answering commands from chats: -5246063404, 9083835156; private chats of: @pankaj_nex
+2026-12-14 11:50:45,080 INFO Running every hour, posting from 09:02 to 19:02 IST
+2026-12-14 11:50:45,093 INFO Ollama model loaded and kept in memory
+2026-12-14 11:50:54,154 INFO Handled '/hourly@TradexDataBot' for -5246063404 in 4.0s
+2026-12-14 12:18:46,370 INFO Answering commands from chats: -5246063404, 9083835156; private chats of: @pankaj_nex
+2026-12-14 12:18:46,372 INFO Running every hour, posting from 09:02 to 19:02 IST
+2026-12-14 12:18:46,388 INFO Ollama model loaded and kept in memory
+2026-12-14 12:23:35,132 INFO Answering commands from chats: -5246063404, 9083835156; private chats of: @pankaj_nex
+2026-12-14 12:23:35,133 INFO Running every hour, posting from 09:02 to 19:02 IST
+2026-12-14 12:23:35,147 INFO Ollama model loaded and kept in memory
+2026-12-14 12:32:00,345 INFO Building report for 2026-12-14 up to 18:00 IST from metabase
+2026-12-14 12:32:04,081 INFO First trades 84, leads 209, converted today 13 -> hourly_2026-12-14_1800.png
+2026-12-14 12:32:04,834 INFO Posted to Telegram
+2026-12-14 12:39:50,037 INFO Handled '/dispositions' for 9083835156 in 0.5s
+2026-12-14 12:40:02,497 INFO Answering commands from chats: -5246063404, 9083835156; private chats of: @pankaj_nex
+2026-12-14 12:40:02,498 INFO Running every hour, posting from 09:02 to 19:02 IST
+2026-12-14 12:40:02,512 INFO Ollama model loaded and kept in memory
+2026-12-14 12:40:08,080 INFO Disposition check: 2026-12-14 to 2026-12-14
+2026-12-14 12:40:22,384 INFO Handled '/dispositions' for 9083835156 in 14.3s
+2026-12-14 12:44:39,228 INFO Answering commands from chats: -5246063404, 9083835156; private chats of: @pankaj_nex
+2026-12-14 12:44:39,229 INFO Running every hour, posting from 09:02 to 19:02 IST
+2026-12-14 12:44:39,245 INFO Ollama model loaded and kept in memory
+2026-12-14 12:44:50,649 INFO Disposition check: 2026-12-14 to 2026-12-14
+2026-12-14 12:45:06,202 INFO Handled '/dispositions' for 9083835156 in 15.6s
+2026-12-14 13:05:13,887 INFO Answering commands from chats: -5246063404, 9083835156; private chats of: @pankaj_nex
+2026-12-14 13:05:13,889 INFO Running every hour, posting from 09:02 to 19:02 IST
+2026-12-14 13:05:13,905 INFO Ollama model loaded and kept in memory
+2026-12-14 13:05:59,095 INFO Disposition check: 2026-12-14 to 2026-12-14
+2026-12-14 13:06:01,430 INFO Handled '/dispositions' for 9083835156 in 2.3s
+2026-12-14 13:06:34,898 INFO Disposition check: 2026-12-14 to 2026-12-14 for 'one month'
+2026-12-14 13:06:36,429 INFO Handled '/dispositions one month' for 9083835156 in 1.5s
+2026-12-14 13:08:57,131 INFO Answering commands from chats: -5246063404, 9083835156; private chats of: @pankaj_nex
+2026-12-14 13:08:57,132 INFO Running every hour, posting from 09:02 to 19:02 IST
+2026-12-14 13:08:57,147 INFO Ollama model loaded and kept in memory
+2026-12-14 13:09:21,269 INFO Handled '/dispositions' for 9083835156 in 0.4s
+2026-12-14 13:09:28,523 INFO Disposition check: 2026-12-01 to 2026-12-14
+2026-12-14 13:09:42,600 INFO Handled button 'dispo|mtd' for 9083835156 in 14.5s
+2026-12-14 13:09:57,686 INFO Handled '/dispositions' for 9083835156 in 0.4s
+2026-12-14 13:10:04,368 INFO Disposition check: 2026-11-01 to 2026-11-30
+2026-12-14 13:10:39,259 INFO Handled button 'dispo|lastmonth' for 9083835156 in 35.8s
+2026-12-14 13:12:39,426 WARNING Could not read Telegram messages: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2026-12-14 13:12:50,711 WARNING Could not read Telegram messages: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2026-12-14 13:13:57,797 INFO Answering commands from chats: -5246063404, 9083835156; private chats of: @pankaj_nex
+2026-12-14 13:13:57,799 INFO Running every hour, posting from 09:02 to 19:02 IST
+2026-12-14 13:13:57,813 INFO Ollama model loaded and kept in memory
+2026-12-14 13:14:05,122 INFO Handled '/dispositions' for 9083835156 in 0.4s
+2026-12-14 13:14:12,912 INFO Disposition check: 2026-12-14 to 2026-12-14
+2026-12-14 13:14:15,873 INFO Handled button 'dispo|today' for 9083835156 in 3.8s
+2026-12-14 13:23:54,062 INFO Answering commands from chats: -5246063404, 9083835156; private chats of: @pankaj_nex
+2026-12-14 13:23:54,063 INFO Running every hour, posting from 09:02 to 19:02 IST
+2026-12-14 13:23:54,076 INFO Ollama model loaded and kept in memory
+2026-12-14 13:32:00,033 INFO Building report for 2026-12-14 up to 19:00 IST from metabase
+2026-12-14 13:32:04,427 INFO First trades 90, leads 230, converted today 15 -> hourly_2026-12-14_1900.png
+2026-12-14 13:32:05,217 INFO Posted to Telegram
+2026-12-14 13:35:10,538 INFO Answering commands from chats: -5246063404, 9083835156; private chats of: @pankaj_nex
+2026-12-14 13:35:10,552 INFO Ollama model loaded and kept in memory
+2026-12-14 13:35:10,646 INFO Running every hour, posting from 09:02 to 19:02 IST
+2026-12-14 13:35:24,752 INFO Handled '/dispositions' for 9083835156 in 0.4s
+2026-12-14 13:35:28,213 INFO Disposition check: 2026-12-14 to 2026-12-14
+2026-12-14 13:35:33,024 INFO Handled button 'dispo|today' for 9083835156 in 5.2s
+2026-12-14 13:35:46,979 INFO Question from 8757928555: 'How many leads came today' -> sources today (routing 26.9s)
+2026-12-14 13:35:46,979 INFO Source report: 2026-12-14 to 2026-12-14
+2026-12-14 13:36:18,050 WARNING Live message sendMessage failed: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2026-12-14 13:36:18,478 INFO Answered 'How many leads came today': routing 26.9s, data 2.5s, writing 29.0s
+2026-12-14 13:36:18,839 INFO Handled 'How many leads came today' for 8757928555 in 59.1s
+2026-12-14 13:36:18,840 INFO Source report: 2026-12-14 to 2026-12-14
+2026-12-14 13:36:18,841 INFO Data for 2026-12-14 to 2026-12-14 from cache
+2026-12-14 13:36:19,302 INFO Handled '/sources' for 8757928555 in 0.5s
+2026-12-14 13:46:45,227 INFO Handled '/dispositions' for 9083835156 in 0.5s
+2026-12-14 13:46:48,437 INFO Disposition check: 2026-12-14 to 2026-12-14
+2026-12-14 13:46:48,565 WARNING Metabase connection dropped (ConnectionError); retrying
+2026-12-14 13:46:54,588 INFO Handled button 'dispo|today' for 9083835156 in 6.7s
+2026-12-14 13:47:01,239 INFO Disposition check: 2026-12-14 to 2026-12-14 for 'Divya'
+2026-12-14 13:47:05,926 INFO Handled button 'dispo|today|Divya' for 9083835156 in 4.7s
+2026-12-14 14:04:19,436 INFO Answering commands from chats: -5246063404, 9083835156; private chats of: @pankaj_nex
+2026-12-14 14:04:19,447 INFO Running every hour, posting from 09:02 to 19:02 IST
+2026-12-14 14:04:19,464 INFO Ollama model loaded and kept in memory
+2026-12-14 14:04:32,353 INFO Handled '/dispositions' for 9083835156 in 0.4s
+2026-12-14 14:04:41,451 INFO Disposition check: 2026-12-14 to 2026-12-14
+2026-12-14 14:04:45,205 INFO Handled button 'dispo|today' for 9083835156 in 4.2s
+2026-12-14 14:04:56,024 INFO Disposition check: 2026-12-14 to 2026-12-14
+2026-12-14 14:05:09,220 INFO Handled button 'dispo|today' for 9083835156 in 24.0s
+2026-12-14 14:05:09,221 INFO Disposition check: 2026-12-14 to 2026-12-14 for 'Sameer'
+2026-12-14 14:05:12,275 INFO Handled button 'dispo|today|Sameer' for 9083835156 in 3.1s
+2026-12-14 14:05:12,276 INFO Disposition check: 2026-12-14 to 2026-12-14 for 'Sameer'
+2026-12-14 14:05:15,397 INFO Handled button 'dispo|today|Sameer' for 9083835156 in 3.1s
+2026-12-14 14:15:06,350 INFO Disposition check: 2026-12-14 to 2026-12-14 for 'Rudra'
+2026-12-14 14:15:06,537 WARNING Metabase connection dropped (ConnectionError); retrying
+2026-12-14 14:15:12,979 INFO Handled button 'dispo|today|Rudra' for 9083835156 in 6.6s
+2026-12-14 14:16:50,147 INFO Answering commands from chats: -5246063404, 9083835156; private chats of: @pankaj_nex
+2026-12-14 14:16:50,149 INFO Running every hour, posting from 09:02 to 19:02 IST
+2026-12-14 14:16:50,184 INFO Ollama model loaded and kept in memory
+2026-12-14 14:17:15,909 INFO Handled '/dispositions' for 9083835156 in 12.0s
+2026-12-14 14:17:20,113 INFO Disposition check: 2026-12-14 to 2026-12-14
+2026-12-14 14:17:22,932 INFO Handled button 'dispo|today' for 9083835156 in 3.2s
+2026-12-14 14:17:31,225 INFO Disposition check: 2026-12-14 to 2026-12-14 for 'Saurabh'
+2026-12-14 14:17:33,581 INFO Handled button 'dispo|today|Saurabh' for 9083835156 in 2.4s
+2026-12-14 14:17:58,317 INFO Source report: 2026-12-14 to 2026-12-14
+2026-12-14 14:18:01,714 INFO Handled '/sources' for 8757928555 in 3.4s
+2026-12-14 14:18:22,707 INFO Source report: 2026-12-14 to 2026-12-14 (detail)
+2026-12-14 14:18:22,708 INFO Data for 2026-12-14 to 2026-12-14 from cache
+2026-12-14 14:18:23,207 INFO Handled '/sourcedetail' for 8757928555 in 0.5s
+2026-12-14 14:18:52,745 INFO Data for 2026-12-14 to 2026-12-14 from cache
+2026-12-14 14:18:53,709 INFO Handled '/hourly' for 8757928555 in 1.0s
+2026-12-14 14:22:45,971 INFO Ignored '/start' from chat 9103799947, @tltradex55 (not in TELEGRAM_CHAT_ID / ALLOWED_CHAT_IDS / ALLOWED_USERNAMES)
+2026-12-14 14:23:01,135 INFO Ignored '/dispositions' from chat 9103799947, @tltradex55 (not in TELEGRAM_CHAT_ID / ALLOWED_CHAT_IDS / ALLOWED_USERNAMES)
+2026-12-14 14:24:26,093 INFO Answering commands from chats: -5246063404, 9083835156, 9103799947; private chats of: @pankaj_nex, @tltradex55
+2026-12-14 14:24:26,094 INFO Running every hour, posting from 09:02 to 19:02 IST
+2026-12-14 14:24:26,108 INFO Ollama model loaded and kept in memory
+2026-12-14 14:24:45,876 INFO Handled '/di' for 9103799947 in 0.4s
+2026-12-14 14:24:52,123 INFO Handled '/dispositions' for 9103799947 in 0.4s
+2026-12-14 14:25:00,088 INFO Disposition check: 2026-12-14 to 2026-12-14
+2026-12-14 14:25:04,521 INFO Handled button 'dispo|today' for 9103799947 in 4.9s
+2026-12-14 14:25:17,092 INFO Disposition check: 2026-12-14 to 2026-12-14 for 'Raza'
+2026-12-14 14:25:19,016 INFO Handled button 'dispo|today|Raza' for 9103799947 in 1.9s
+2026-12-14 14:30:55,881 INFO Disposition check: 2026-12-14 to 2026-12-14 for 'Amit'
+2026-12-14 14:30:58,507 INFO Handled button 'dispo|today|Amit' for 9103799947 in 2.6s
+2026-12-14 14:37:29,674 INFO Period for 'last Monday how many refurl': AI said '2026-12-04', using '2026-12-07'
+2026-12-14 14:37:29,678 INFO Question from 9103799947: 'last Monday how many refurl' -> sources 2026-12-07 (routing 26.9s)
+2026-12-14 14:37:29,681 INFO Source report: 2026-12-07 to 2026-12-07
+2026-12-14 14:37:29,843 WARNING Metabase connection dropped (ConnectionError); retrying
+2026-12-14 14:38:06,747 INFO Answering commands from chats: -5246063404, 9083835156, 9103799947; private chats of: @pankaj_nex, @tltradex55
+2026-12-14 14:38:06,749 INFO Running every hour, posting from 09:02 to 19:02 IST
+2026-12-14 14:38:06,752 INFO Ollama model loaded and kept in memory
+2026-12-14 14:38:54,626 INFO Question from 9103799947: 'Refers' -> chat today (routing 19.9s)
+2026-12-14 14:39:18,170 INFO Answered 'Refers': routing 19.9s, data 0.0s, writing 23.5s
+2026-12-14 14:39:20,938 INFO Handled 'Refers' for 9103799947 in 46.8s
+2026-12-14 14:39:54,855 INFO Question from 9103799947: 'refers' -> sources today (routing 20.2s)
+2026-12-14 14:39:54,857 INFO Source report: 2026-12-14 to 2026-12-14
+2026-12-14 14:40:28,886 WARNING Live message editMessageText failed: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2026-12-14 14:40:39,545 INFO Answered 'refers': routing 20.2s, data 3.5s, writing 41.1s
+2026-12-14 14:40:39,970 INFO Handled 'refers' for 9103799947 in 65.7s
